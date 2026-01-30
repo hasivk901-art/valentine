@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Will You Be My Valentine? 💖</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', Arial, sans-serif;
+      background: linear-gradient(135deg, #ffd6e8, #fff0f6);
+      text-align: center;
+      color: #b30059;
+    }
+    section {
+      padding: 60px 20px;
+    }
+    h1 {
+      font-size: 2.5rem;
+    }
+    p {
+      font-size: 1.2rem;
+    }
+    button {
+      padding: 12px 25px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      margin: 10px;
+    }
+    .yes {
+      background-color: #ff4d88;
+      color: white;
+    }
+    .no {
+      background-color: #ffd1dc;
+      color: #b30059;
+      position: relative;
+    }
+    .slideshow {
+      max-width: 300px;
+      margin: 30px auto;
+    }
+    .slideshow img {
+      width: 100%;
+      border-radius: 20px;
+      display: none;
+    }
+    .slideshow img.active {
+      display: block;
+    }
+    footer {
+      padding: 30px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <section>
+    <h1>Hey My Love 💕</h1>
+    <p>I made this little website just for you</p>
+    <p>Because you mean so much to me 💖</p>
+  </section>
+
+  <section>
+    <h1>Will You Be My Valentine? 💌</h1>
+    <button class="yes" onclick="yesClicked()">Yes 💘</button>
+    <button class="no" onmouseover="moveButton()">No 🙈</button>
+  </section>
+
+  <section>
+    <h1>Our Sweet Moments 📸</h1>
+    <div class="slideshow">
+      <img src="photo1.jpg" class="active" />
+      <img src="photo2.jpg" />
+      <img src="photo3.jpg" />
+    </div>
+    <p>(Add your favorite photos 💞)</p>
+  </section>
+
+  <footer>
+    <p>Made with love ❤️</p>
+  </footer>
+
+  <script>
+    function yesClicked() {
+      alert('Yayyy! 💖 I am so happy!');
+    }
+
+    function moveButton() {
+      const button = document.querySelector('.no');
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 200 - 100;
+      button.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    let slides = document.querySelectorAll('.slideshow img');
+    let index = 0;
+    setInterval(() => {
+      slides[index].classList.remove('active');
+      index = (index + 1) % slides.length;
+      slides[index].classList.add('active');
+    }, 2500);
+  </script>
+
+</body>
+</html>
